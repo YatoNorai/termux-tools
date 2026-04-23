@@ -43,29 +43,30 @@ $(eval $(call process-rule,motd.sh))
 motd:
 	@echo "Creating motd file"
 
-	@echo "Welcome to Termux!" > motd
+	@echo "Welcome to Code on the Go Terminal!" > motd
 	@echo "" >> motd
-	@echo "Docs:       https://termux.dev/docs" >> motd
-	@echo "Donate:     https://termux.dev/donate" >> motd
-	@echo "Community:  https://termux.dev/community" >> motd
-
+	@echo "Here's what you need to know:" >> motd
+	@echo " - Type 'ls' to see files and folders" >> motd
+	@echo " - Type 'pwd' to see where you are" >> motd
+	@echo " - Type 'cd <folder>' to enter a folder" >> motd
+	@echo " - Type 'cd ..' to go back one folder" >> motd
+	@echo " - Type 'exit' to leave the terminal" >> motd
+	@echo "" >> motd
+	@echo "Need help with any command? Type 'man <command>' or '<command> --help'" >> motd
 	@echo "" >> motd
 	@echo "Working with packages:" >> motd
+	@echo " - Search :  apt search <query>" >> motd
+	@echo " - Install:  apt-get install <package>" >> motd
+	@echo " - Upgrade:  apt-get update && apt-get upgrade" >> motd
 	@echo "" >> motd
-	@echo " - Search:  pkg search <query>" >> motd
-	@echo " - Install: pkg install <package>" >> motd
-	@echo " - Upgrade: pkg upgrade" >> motd
-
-    ifeq ($(TERMUX_PACKAGE_MANAGER),apt)
-		@echo "" >> motd
-		@echo "Subscribing to additional repositories:" >> motd
-		@echo "" >> motd
-		@echo " - Root:    pkg install root-repo" >> motd
-		@echo " - X11:     pkg install x11-repo" >> motd
-		@echo "" >> motd
-		@echo "For fixing any repository issues," >> motd
-		@echo "try 'termux-change-repo' command." >> motd
-    endif
-
+	@echo "Quick Tips:" >> motd
+	@echo " - Use Tab to auto-complete commands and filenames" >> motd
+	@echo " - Use Up/Down arrows to cycle through command history" >> motd
+	@echo " - Press Ctrl+C to stop a running command" >> motd
+	@echo " - Press Ctrl+L to clear the screen" >> motd
 	@echo "" >> motd
-	@echo "Report issues at https://termux.dev/issues" >> motd
+	@echo "Learn more:" >> motd
+	@echo " - Terminal basics:    https://ubuntu.com/tutorials/command-line-for-beginners" >> motd
+	@echo " - Package management: https://help.ubuntu.com/community/AptGet/Howto" >> motd
+	@echo "" >> motd
+	@echo "Report issues at https://github.com/appdevforall/CodeOnTheGo/issues" >> motd
